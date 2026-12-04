@@ -5,10 +5,10 @@
 
 [![Build Status](https://github.com/sebastienrousseau/camt-exceptions/actions/workflows/ci.yml/badge.svg)](https://github.com/sebastienrousseau/camt-exceptions/actions)
 [![PyPI version](https://img.shields.io/pypi/v/camt-exceptions.svg)](https://pypi.org/project/camt-exceptions/)
-[![Glama MCP server score](https://glama.ai/mcp/servers/sebastienrousseau/camt-exceptions/badges/score.svg)](https://glama.ai/mcp/servers/sebastienrousseau/camt-exceptions)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/sebastienrousseau/camt-exceptions/badge)](https://scorecard.dev/viewer/?push_pull=true&repo=github.com/sebastienrousseau/camt-exceptions)
 [![License](https://img.shields.io/badge/License-Apache_2.0_OR_MIT-blue.svg)](LICENSE)
 [![Python Version](https://img.shields.io/pypi/pyversions/camt-exceptions.svg)](https://pypi.org/project/camt-exceptions/)
+<a href="https://glama.ai/mcp/servers/sebastienrousseau/camt-exceptions"><img src="https://glama.ai/mcp/servers/sebastienrousseau/camt-exceptions/badges/score.svg" alt="Glama MCP server score" height="28" /></a>
 
 <p align="center">
   <img src=".github/demo.gif" alt="camt-exceptions Demo" width="100%" />

@@ -38,6 +38,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `crewai` (optional) is declared for Python < 3.14, the range it supports.
   Without the marker Poetry could not resolve the project at all, which
   failed the release SBOM job since 0.0.19.
+- The docs group installs `furo` from Python 3.11.5 with
+  `soupsieve >= 4.0.0` (GHSA-6655-6qjp-jx7x, GHSA-7g44-g9rc-x53w,
+  GHSA-mmhr-3c5m-f64f; 4.x needs Python 3.11.5), so no affected soupsieve
+  can resolve.
+- Every `pip install` in CI installs from a hash-pinned set
+  (`requirements/runtime.txt`, `ci.txt`, `docs.txt`) through
+  `scripts/ci-install.sh`, with the package on top via `--no-deps`. This
+  clears the OpenSSF Scorecard Pinned-Dependencies alerts on `ci.yml`,
+  `docs.yml`, `mutation.yml` and `mcp-inspect.yml`.
+- Release SBOM tooling: `cyclonedx-bom` 9.0.2, `tomli` 2.5.0; GitHub
+  Actions group updates (codeql-action 4.39.5, cosign-installer 4.1.4,
+  sbom-action 0.24.4, scorecard-action 2.6.0).
+
+### Changed
+
+- The Glama score badge is the last badge in the README badge row, and
+  `glama.json` states the licence as `Apache-2.0 OR MIT` and the tool count.
 
 ## [0.0.20] - 2026-10-04
 
