@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# CI test, lint and mutation toolchain on top of the runtime set,
+# mirroring [tool.poetry.group.dev.dependencies]. Hash-pinned in ci.txt
+# so every `pip install` in .github/workflows is pinned (OpenSSF
+# Scorecard Pinned-Dependencies); scripts/ci-install.sh installs it.
+# Regenerate:
+#   uv pip compile --generate-hashes --universal --python-version 3.10 \
+#     requirements/ci.in -o requirements/ci.txt
+-r runtime.in
+pytest>=9.0.3,<10.0.0
+pytest-cov>=6.0.0,<8.0.0
+hypothesis>=6.100,<7
+black>=26.3.1,<27
+ruff>=0.1,<0.18
+mypy>=1.11,<3.0
+interrogate>=1.7.0,<2
+mutmut>=3.7,<4
+packaging>=23
+# tests/test_suite_conformance.py parses pyproject.toml; tomllib is
+# stdlib only from 3.11.
+tomli>=2 ; python_version < '3.11'
