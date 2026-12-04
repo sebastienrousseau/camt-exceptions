@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# Sphinx toolchain for .github/workflows/docs.yml on top of the runtime
+# set (autodoc imports the package), mirroring [tool.poetry.group.docs].
+# Hash-pinned in docs.txt.
+# Regenerate:
+#   uv pip compile --generate-hashes --universal --python-version 3.11.5 \
+#     requirements/docs.in -o requirements/docs.txt
+-r runtime.in
+sphinx>=7,<10
+furo>=2024.1
+myst-parser[linkify]>=3,<5
+sphinx-autodoc-typehints>=2,<4
+sphinx-copybutton>=0.5,<1
+# soupsieve (via furo's beautifulsoup4) <= 2.10 and < 4.0.0 carry
+# GHSA-6655-6qjp-jx7x, GHSA-7g44-g9rc-x53w and GHSA-mmhr-3c5m-f64f;
+# 4.x needs Python 3.11.5, hence the compile floor above.
+soupsieve>=4.1.2

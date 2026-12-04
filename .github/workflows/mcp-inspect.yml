@@ -26,9 +26,7 @@ jobs:
           node-version: "22"
 
       - name: Install camt-exceptions
-        run: |
-          python -m pip install --upgrade pip
-          pip install .
+        run: scripts/ci-install.sh requirements/runtime.txt
 
       - name: List tools via MCP Inspector CLI
         run: npx -y @modelcontextprotocol/inspector --cli camt-exceptions-mcp --method tools/list

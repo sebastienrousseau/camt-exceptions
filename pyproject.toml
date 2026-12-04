@@ -75,7 +75,13 @@ optional = true
 
 [tool.poetry.group.docs.dependencies]
 sphinx = ">=7,<10"
-furo = ">=2024.1"
+# furo pulls soupsieve through beautifulsoup4. Every soupsieve < 4.0.0
+# is advised (GHSA-6655-6qjp-jx7x, GHSA-7g44-g9rc-x53w,
+# GHSA-mmhr-3c5m-f64f) and 4.x needs Python 3.11.5, so the theme
+# installs from 3.11.5 only, with the fixed floor, and no affected
+# soupsieve can resolve on any Python. docs.yml builds on 3.12.
+furo = { version = ">=2024.1", python = ">=3.11.5" }
+soupsieve = { version = ">=4.0.0", python = ">=3.11.5" }
 myst-parser = { version = ">=3,<5", extras = ["linkify"] }
 sphinx-autodoc-typehints = ">=2,<4"
 sphinx-copybutton = ">=0.5,<1"
