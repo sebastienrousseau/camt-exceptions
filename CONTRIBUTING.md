@@ -11,8 +11,8 @@ exceptions-and-investigations messages.
 pip install -e .
 pip install pytest pytest-cov ruff black mypy
 pytest                                             # tests plus the gate
-ruff check camt_exceptions/ tests/ examples/ benches/
-black --check camt_exceptions/ tests/ examples/ benches/
+ruff check camt_exceptions/ tests/ examples/ benches/ fuzz/
+black --check camt_exceptions/ tests/ examples/ benches/ fuzz/
 mypy camt_exceptions/
 python benches/bench_investigations.py --quick
 ```

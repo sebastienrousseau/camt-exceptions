@@ -31,12 +31,12 @@ test: ## Run unit tests with the 100% line+branch coverage gate
 		--cov-report=term-missing --cov-fail-under=100 -v
 
 lint: ## Run linters (ruff + black check)
-	$(RUFF) check camt_exceptions/ tests/
-	$(BLACK) --check camt_exceptions/ tests/
+	$(RUFF) check camt_exceptions/ tests/ fuzz/
+	$(BLACK) --check camt_exceptions/ tests/ fuzz/
 
 format: ## Auto-format code (ruff fix + black)
-	$(RUFF) check --fix camt_exceptions/ tests/
-	$(BLACK) camt_exceptions/ tests/
+	$(RUFF) check --fix camt_exceptions/ tests/ fuzz/
+	$(BLACK) camt_exceptions/ tests/ fuzz/
 
 type-check: ## Run mypy type checking
 	$(MYPY) camt_exceptions/
