@@ -110,6 +110,32 @@ def test_generate_message_unknown_type():
         generator.generate_message("camt.999.001.01", {})
 
 
+@pytest.mark.parametrize("transactions", [5, "E2E-001", {"a": 1}])
+def test_generate_message_refuses_transactions_that_are_not_a_list(
+    record, transactions
+):
+    # Found by fuzz/fuzz_tools.py: a number raised TypeError out of the
+    # template's loop instead of an error payload.
+    record["transactions"] = transactions
+    with pytest.raises(ValueError) as info:
+        generator.generate_message(MT, record)
+    assert str(info.value) == "'transactions' must be a list of objects"
+
+
+@pytest.mark.parametrize("bad", ["\x00", "CXL\x1f001"])
+def test_generate_message_refuses_characters_xml_forbids(record, bad):
+    # Found by fuzz/fuzz_tools.py: autoescaping leaves control characters
+    # alone, and the parse error escaped generate_message.
+    record["assignment_id"] = bad
+    with pytest.raises(ValueError) as info:
+        generator.generate_message(MT, record)
+    # The parser's own first line follows, saying where and why.
+    assert str(info.value).startswith(
+        f"generated {MT} is not well-formed XML: "
+    )
+    assert "not well-formed (invalid token)" in str(info.value)
+
+
 def test_generate_message_rejects_invalid_output(monkeypatch, record):
     # If a template ever renders schema-invalid XML, generation must refuse it
     # rather than emit bad output. Force that path with a broken template.
