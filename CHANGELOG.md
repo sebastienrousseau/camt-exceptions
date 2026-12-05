@@ -5,7 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.0.21] - 2026-12-05
+
+### Added
+
+- Fuzzing (AGENTS.md 6.1). Two Atheris targets: `fuzz/fuzz_validate_xml.py`
+  validates arbitrary documents against both bundled schemas, and
+  `fuzz/fuzz_tools.py` sends JSON tool calls, checked against each tool's
+  signature as the MCP layer does, to every tool, the prompt and the
+  resource. ClusterFuzzLite builds them from `.clusterfuzzlite/` (base image
+  pinned by digest, moved by Dependabot) and runs them on every pull request
+  (`.github/workflows/cflite-pr.yml`). `make check` replays the committed
+  corpora in `fuzz/corpus/`, so a regression fails without Atheris
+  installed.
+
+### Fixed
+
+- `generate_message` raised instead of returning an `{"error": ...}`
+  payload on two records the fuzzer found: a field holding a character XML
+  forbids (`\u0000`; autoescaping does not cover it) let the parser's
+  `XMLResourceParseError` escape, and a `transactions` that is a number
+  raised `TypeError` from the template's loop. The first is now a "not
+  well-formed XML" error, and `transactions` must be a list.
+- `CITATION.cff` (0.0.19) and the supported-versions table in `SECURITY.md`
+  (0.0.18) had fallen behind the releases; both now name 0.0.21.
 
 ### Removed
 
