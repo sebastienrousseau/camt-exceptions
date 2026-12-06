@@ -63,8 +63,10 @@ rather than rotting.
 
 ## The shared conformance file
 
-`tests/test_suite_conformance.py` is generated from one canonical copy
-shared across all 32 repositories. **Do not edit it here.**
+`tests/test_suite_conformance.py` and
+`tests/test_suite_conformance_tooling.py` are generated from one canonical
+set shared across every repository in the suite, split by theme so each
+stays within the 500-line file ceiling. **Do not edit them here.**
 
 ## Versioning
 

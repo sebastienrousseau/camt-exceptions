@@ -39,7 +39,7 @@ against the bundled schema; nothing is fetched at runtime.
 | **Schemas and templates** | `camt_exceptions/templates/<message type>/` | The official ISO 20022 XSD and the Jinja2 `template.xml` for each supported type |
 | **SDK shim** | `camt_exceptions/_mcp_compat.py` | Builds the server on either supported major of the `mcp` SDK (2.x `MCPServer`, 1.x `FastMCP`) |
 | **Version** | `camt_exceptions/__init__.py` | Single source of truth (`__version__`) |
-| **Tests** | `tests/test_server.py`, `tests/test_generator.py`, `tests/test_transports.py`, `tests/test_mcp_sdk_compat.py`, `tests/test_stress.py`, `tests/test_suite_conformance.py` | The tools and resources, the generator, the command line, the SDK shim, the load tests (marker `perf`, outside the default gate) and the shared suite conformance gate |
+| **Tests** | `tests/test_server.py`, `tests/test_generator.py`, `tests/test_transports.py`, `tests/test_mcp_sdk_compat.py`, `tests/test_stress.py`, `tests/test_suite_conformance.py`, `tests/test_suite_conformance_tooling.py` | The tools and resources, the generator, the command line, the SDK shim, the load tests (marker `perf`, outside the default gate) and the shared suite conformance gate |
 | **Examples** | `examples/01_cancel_a_payment.py`, `examples/02_resolve_an_investigation.py` | Runnable, offline walkthroughs of the two message types |
 | **Benchmarks** | `benches/bench_investigations.py` | Per-call cost of generate, validate and refuse; `docs/index.md` explains the result |
 | **Release helpers** | `scripts/verify_versions.py`, `scripts/check_suite_consistency.py` | Assert every restatement of the version agrees; compare the tree against what PyPI has published |
