@@ -23,6 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   self-check's failure message now say where to change them. No
   assertion changes. `CONTRIBUTING.md` now say the same, and no longer
   describe one file from one canonical set.
+- Dependencies: pip-licenses 5.5.5 to 6.0.1 in the SBOM lockfile, and
+  the ClusterFuzzLite base-builder-python image digest moved to
+  1947f32.
 
 ## [0.0.21] - 2026-12-05
 
