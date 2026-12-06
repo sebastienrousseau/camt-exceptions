@@ -145,8 +145,9 @@ def generate_message(message_type: str, record: dict[str, Any]) -> str:
         The rendered ISO 20022 XML as a string.
 
     Raises:
-        ValueError: unknown message type, a missing required field, or output
-            that fails XSD validation.
+        ValueError: unknown message type, a missing required field, a
+            ``transactions`` value that is not a list, or output that is not
+            well-formed or fails XSD validation.
     """
     spec = _spec(message_type)
     missing = [f for f in spec.required if not record.get(f)]
@@ -155,8 +156,20 @@ def generate_message(message_type: str, record: dict[str, Any]) -> str:
             f"{message_type} is missing required field(s): "
             f"{', '.join(missing)}"
         )
+    # The template loops over it; anything else either raises TypeError
+    # inside Jinja (a number) or renders one transaction per character.
+    if not isinstance(record.get("transactions", []), list):
+        raise ValueError("'transactions' must be a list of objects")
     xml = _template(message_type).render(**record)
-    errors = list(_schema(message_type).iter_errors(xml))
+    try:
+        errors = list(_schema(message_type).iter_errors(io.StringIO(xml)))
+    except (xmlschema.XMLResourceError, SyntaxError) as exc:
+        # A field held a character XML forbids (a control character, say):
+        # autoescaping covers markup, not those.
+        first = str(exc).splitlines()[0]
+        raise ValueError(
+            f"generated {message_type} is not well-formed XML: {first}"
+        ) from exc
     if errors:
         first = str(errors[0]).splitlines()[0]
         raise ValueError(
