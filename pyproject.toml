@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "camt-exceptions"
-version = "0.0.23"
+version = "0.0.24"
 description = "Generate and validate ISO 20022 Exceptions & Investigations (E&I) camt messages -- camt.056 Payment Cancellation Request and camt.029 Resolution of Investigation -- with an MCP server."
 authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 license = "Apache-2.0 OR MIT"
@@ -21,6 +21,8 @@ packages = [
     { include = "camt_exceptions" },
 ]
 include = [
+    # The manual pages, put there by `make wheel-man`; see GNUmakefile.
+    { path = "*.data/data/share/man/man1/*.1", format = ["sdist", "wheel"] },
     "camt_exceptions/templates/**/*.xsd",
     "camt_exceptions/templates/**/*.xml",
 ]
@@ -36,22 +38,22 @@ mcp = ">=1.30.0,!=2.0.*,!=2.1.*,<3"
 jinja2 = ">=3.0"
 xmlschema = ">=2.0"
 # Optional agent-framework adapters (see camt_exceptions/adapters.py).
-langchain-core = { version = ">=0.2", optional = true }
+# langchain-core requires langsmith, which required orjson; every orjson up to
+# 3.13.0, the newest, is advised with no fix (GHSA-x24x-6cph-g679, critical,
+# and three more). langchain-core 1.9.4 is the first to ask for a langsmith
+# without orjson. It needs Python 3.11, so the extra installs from 3.11 only.
+langchain-core = { version = ">=1.9.4", optional = true, python = ">=3.11" }
 # There is no crewai extra: crewai pins chromadb ~=1.5.9, and every chromadb
 # release is advised (GHSA-36p7-vc44-83pf and GHSA-f4j7-r4q5-qw2c, critical)
 # with no fix. as_crewai_tools() still works with a crewai the user installs.
-# llama-index-core pulls in Pillow; every Pillow < 13.0.0 is advised (GHSA,
-# 5 critical) and 13.0.0 needs Python 3.11, so the llamaindex extra installs
-# from Python 3.11 only, with the fixed floor below, and the core package
-# keeps Python 3.10.
-llama-index-core = { version = ">=0.10", optional = true, python = ">=3.11" }
-pillow = { version = ">=13.0.0", optional = true, python = ">=3.11" }
+# There is no llamaindex extra either: llama-index-core requires Pillow, and
+# every release up to 13.0.0, the newest, is advised (GHSA-rr9w-vmjp-9cg9)
+# with no fix. as_llamaindex_tools() works with one that the user installs.
 # Transitive, via `mcp` -> `pyjwt[crypto]`. Floored here to avoid vulnerable versions.
 cryptography = ">=50.0.0"
 
 [tool.poetry.extras]
 langchain = ["langchain-core"]
-llamaindex = ["llama-index-core", "pillow"]
 
 [tool.poetry.group.dev.dependencies]
 
@@ -74,17 +76,20 @@ mutmut = ">=3.7,<4"
 optional = true
 
 [tool.poetry.group.docs.dependencies]
-sphinx = ">=7,<10"
+# Every docutils < 0.23.1 is advised (GHSA-v94f-35v7-v735 and
+# GHSA-c3cf-rq9c-2hg9). Sphinx 9.2.0 is the first that takes 0.23, and it
+# needs Python 3.13, so the documentation builds from 3.13 only, with the
+# fixed floor below, and no affected docutils can resolve on any Python.
+docutils = { version = ">=0.23.1", python = ">=3.13" }
+sphinx = { version = ">=9.2.0,<10", python = ">=3.13" }
 # furo pulls soupsieve through beautifulsoup4. Every soupsieve < 4.0.0
 # is advised (GHSA-6655-6qjp-jx7x, GHSA-7g44-g9rc-x53w,
-# GHSA-mmhr-3c5m-f64f) and 4.x needs Python 3.11.5, so the theme
-# installs from 3.11.5 only, with the fixed floor, and no affected
-# soupsieve can resolve on any Python. docs.yml builds on 3.12.
-furo = { version = ">=2024.1", python = ">=3.11.5" }
-soupsieve = { version = ">=4.0.0", python = ">=3.11.5" }
-myst-parser = { version = ">=3,<5", extras = ["linkify"] }
-sphinx-autodoc-typehints = ">=2,<4"
-sphinx-copybutton = ">=0.5,<1"
+# GHSA-mmhr-3c5m-f64f), hence the floor. docs.yml builds on 3.13.
+furo = { version = ">=2024.1", python = ">=3.13" }
+soupsieve = { version = ">=4.0.0", python = ">=3.13" }
+myst-parser = { version = ">=5,<6", extras = ["linkify"], python = ">=3.13" }
+sphinx-autodoc-typehints = { version = ">=2,<4", python = ">=3.13" }
+sphinx-copybutton = { version = ">=0.5,<1", python = ">=3.13" }
 
 [tool.poetry.urls]
 Documentation = "https://sebastienrousseau.github.io/camt-exceptions/"

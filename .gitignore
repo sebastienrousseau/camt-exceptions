@@ -21,3 +21,6 @@ htmlcov/
 mutants/
 # Sphinx build output
 docs/_build/
+
+# Manual pages staged for the wheel (make wheel-man)
+/*.data/

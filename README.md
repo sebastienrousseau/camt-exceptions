@@ -40,7 +40,7 @@ depth as the credit-transfer generators elsewhere in the suite.
 ```sh
 pip install camt-exceptions
 # or run the MCP server without installing:
-uvx camt-exceptions
+uvx --from camt-exceptions camt-exceptions-mcp
 ```
 
 From a checkout, `make man` builds the manual page, and

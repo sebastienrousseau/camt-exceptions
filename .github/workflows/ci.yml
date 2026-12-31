@@ -94,6 +94,14 @@ jobs:
       - name: Manual pages
         run: make man-check MAN_PYTHON=python
 
+      # The wheel carries the page as well: pip and uv unpack it below the
+      # prefix. Built as the release builds it.
+      - name: Manual pages in the wheel
+        run: |
+          make wheel-man MAN_PYTHON=python
+          python -m pip wheel --no-deps --wheel-dir build/wheel .
+          make wheel-check DIST=build/wheel MAN_PYTHON=python
+
       # Every module, class and function carries a docstring; the gate is
       # 100% so a new handler cannot ship undocumented.
       - name: Docstring coverage
