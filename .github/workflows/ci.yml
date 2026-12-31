@@ -89,6 +89,11 @@ jobs:
       - name: Mypy
         run: mypy camt_exceptions/
 
+      # Installs into an empty folder; fails when a program has no manual
+      # page there or man says anything about it.
+      - name: Manual pages
+        run: make man-check MAN_PYTHON=python
+
       # Every module, class and function carries a docstring; the gate is
       # 100% so a new handler cannot ship undocumented.
       - name: Docstring coverage

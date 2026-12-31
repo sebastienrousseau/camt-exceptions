@@ -243,3 +243,25 @@ def test_validate_xml_reports_malformed_input_instead_of_raising(xml):
     assert result["errors"][0].startswith("not well-formed XML: ")
     assert "line 1, column" in result["errors"][0]
     assert "file:" not in result["errors"][0]
+
+
+# A year the schema validator cannot hold; found by the fuzzer.
+HUGE_YEAR = "202666666666666666666666666666-06-21T10:00:00"
+
+
+def test_generate_message_refuses_a_year_out_of_range(record):
+    """The usual ValueError, not the validator's OverflowError."""
+    record["creation_date_time"] = HUGE_YEAR
+    with pytest.raises(ValueError, match="failed XSD validation: .*year"):
+        generator.generate_message("camt.056.001.12", record)
+
+
+def test_validate_xml_reports_a_year_out_of_range(record):
+    """The document is refused in the report; nothing is raised."""
+    xml = generator.generate_message("camt.056.001.12", record)
+    bad = xml.replace(record["creation_date_time"], HUGE_YEAR)
+    assert bad != xml
+    report = generator.validate_xml("camt.056.001.12", bad)
+    assert report["is_valid"] is False
+    assert len(report["errors"]) == 1
+    assert "year" in report["errors"][0]
