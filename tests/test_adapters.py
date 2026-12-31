@@ -230,7 +230,7 @@ def test_as_llamaindex_tools_missing_extra_raises(monkeypatch):
         raised = False
     except ImportError as exc:
         raised = True
-        assert "camt-exceptions[llamaindex]" in str(exc)
+        assert "pip install llama-index-core" in str(exc)
     assert raised is True
 
 
