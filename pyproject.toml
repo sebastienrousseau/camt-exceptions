@@ -74,17 +74,20 @@ mutmut = ">=3.7,<4"
 optional = true
 
 [tool.poetry.group.docs.dependencies]
-sphinx = ">=7,<10"
+# Every docutils < 0.23.1 is advised (GHSA-v94f-35v7-v735 and
+# GHSA-c3cf-rq9c-2hg9). Sphinx 9.2.0 is the first that takes 0.23, and it
+# needs Python 3.13, so the documentation builds from 3.13 only, with the
+# fixed floor below, and no affected docutils can resolve on any Python.
+docutils = { version = ">=0.23.1", python = ">=3.13" }
+sphinx = { version = ">=9.2.0,<10", python = ">=3.13" }
 # furo pulls soupsieve through beautifulsoup4. Every soupsieve < 4.0.0
 # is advised (GHSA-6655-6qjp-jx7x, GHSA-7g44-g9rc-x53w,
-# GHSA-mmhr-3c5m-f64f) and 4.x needs Python 3.11.5, so the theme
-# installs from 3.11.5 only, with the fixed floor, and no affected
-# soupsieve can resolve on any Python. docs.yml builds on 3.12.
-furo = { version = ">=2024.1", python = ">=3.11.5" }
-soupsieve = { version = ">=4.0.0", python = ">=3.11.5" }
-myst-parser = { version = ">=3,<5", extras = ["linkify"] }
-sphinx-autodoc-typehints = ">=2,<4"
-sphinx-copybutton = ">=0.5,<1"
+# GHSA-mmhr-3c5m-f64f), hence the floor. docs.yml builds on 3.13.
+furo = { version = ">=2024.1", python = ">=3.13" }
+soupsieve = { version = ">=4.0.0", python = ">=3.13" }
+myst-parser = { version = ">=5,<6", extras = ["linkify"], python = ">=3.13" }
+sphinx-autodoc-typehints = { version = ">=2,<4", python = ">=3.13" }
+sphinx-copybutton = { version = ">=0.5,<1", python = ">=3.13" }
 
 [tool.poetry.urls]
 Documentation = "https://sebastienrousseau.github.io/camt-exceptions/"
