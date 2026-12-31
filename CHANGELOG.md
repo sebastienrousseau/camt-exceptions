@@ -5,6 +5,35 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.23] - 2026-12-31
+
+### Added
+
+- A manual page, `camt-exceptions-mcp(1)`. `make man` generates it from the
+  parser of the command line, with `scripts/gen_cli_docs.py`; what the
+  parser does not know (exit status, examples) is in
+  `scripts/man_pages.py`. A test compares the page with `--help`, in both
+  directions.
+- `GNUmakefile`: `make install` and `make uninstall` with `PREFIX` and
+  `DESTDIR` for the launcher and its page, as in pain001. `make man-check`,
+  run in CI, installs into an empty folder and fails when a program has
+  no page or `man` gives a warning.
+
+### Changed
+
+- With GNU make, `make install` is now the Unix install. For the Python
+  package, use `pip install -e .` or `make dev`.
+- Dependency updates folded from Dependabot (#74 to #77) into
+  `requirements/`: mypy 2.5.0, ruff 0.17.8 and pip-licenses 6.0.2; and the
+  action pins.
+- `_cli.build_parser` returns the parser that `_cli.serve` uses, as in
+  bankstatementparser-mcp, so that the manual page comes from it.
+
+### Security
+
+- `docutils >= 0.23.1` in the build tree: earlier releases have
+  GHSA-c3cf-rq9c-2hg9 and GHSA-v94f-35v7-v735.
+
 ## [0.0.22] - 2026-12-06
 
 ### Changed
