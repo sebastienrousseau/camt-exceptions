@@ -29,6 +29,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `_cli.build_parser` returns the parser that `_cli.serve` uses, as in
   bankstatementparser-mcp, so that the manual page comes from it.
 
+### Fixed
+
+- A date with a year too large for the schema validator ended
+  `generate_message` and `validate_xml` with an `OverflowError`. The
+  first now refuses it with the usual `ValueError`, the second with an
+  error in its report. The fuzzer found it; its input is in the corpus.
+
 ### Security
 
 - `docutils >= 0.23.1` in the build tree: earlier releases have

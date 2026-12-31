@@ -133,6 +133,27 @@ def _template(message_type: str) -> jinja2.Template:
     return env.from_string(_template_text(message_type))
 
 
+def _schema_errors(message_type: str, xml: str) -> list[str]:
+    """Return the first line of every fault the bundled XSD finds in ``xml``.
+
+    Raises:
+        xmlschema.XMLResourceError, SyntaxError: not well-formed XML.
+    """
+    # Wrapped in a stream so xmlschema always reads the argument as XML
+    # data: handed a bare string that does not start with ``<`` it would
+    # try to open it as a file path or URL instead, and the error would
+    # name a path on this machine.
+    try:
+        return [
+            str(e).splitlines()[0]
+            for e in _schema(message_type).iter_errors(io.StringIO(xml))
+        ]
+    except OverflowError as exc:
+        # xmlschema reports a wrong date, but lets this one through: a
+        # year too large for its date type. The document is as invalid.
+        return [f"a date is out of range: {exc}"]
+
+
 def generate_message(message_type: str, record: dict[str, Any]) -> str:
     """Render a validated E&I message to XML.
 
@@ -162,7 +183,7 @@ def generate_message(message_type: str, record: dict[str, Any]) -> str:
         raise ValueError("'transactions' must be a list of objects")
     xml = _template(message_type).render(**record)
     try:
-        errors = list(_schema(message_type).iter_errors(io.StringIO(xml)))
+        errors = _schema_errors(message_type, xml)
     except (xmlschema.XMLResourceError, SyntaxError) as exc:
         # A field held a character XML forbids (a control character, say):
         # autoescaping covers markup, not those.
@@ -171,9 +192,8 @@ def generate_message(message_type: str, record: dict[str, Any]) -> str:
             f"generated {message_type} is not well-formed XML: {first}"
         ) from exc
     if errors:
-        first = str(errors[0]).splitlines()[0]
         raise ValueError(
-            f"generated {message_type} failed XSD validation: {first}"
+            f"generated {message_type} failed XSD validation: {errors[0]}"
         )
     return xml
 
@@ -187,15 +207,8 @@ def validate_xml(message_type: str, xml: str) -> dict[str, Any]:
         unknown message type).
     """
     _spec(message_type)
-    # Wrapped in a stream so xmlschema always reads the argument as XML
-    # data: handed a bare string that does not start with ``<`` it would
-    # try to open it as a file path or URL instead, and the error would
-    # name a path on this machine.
     try:
-        errors = [
-            str(e).splitlines()[0]
-            for e in _schema(message_type).iter_errors(io.StringIO(xml))
-        ]
+        errors = _schema_errors(message_type, xml)
     except (xmlschema.XMLResourceError, SyntaxError) as exc:
         # Not well-formed XML at all (xmlschema raises its own resource
         # error on 3.x and the parser's ``ParseError``, a ``SyntaxError``,
