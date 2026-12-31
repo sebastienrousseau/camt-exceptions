@@ -5,6 +5,47 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.24] - Unreleased
+
+### Added
+
+- The wheel and the source archive carry the manual page: `pip install` puts
+  `camt-exceptions-mcp(1)` into `share/man/man1` below the prefix. `make
+  wheel-man` stages the page in the data folder of the wheel format,
+  `pyproject.toml` includes it, and `make wheel-check`, run in CI and before
+  a release, fails when a wheel has no page.
+
+### Changed
+
+- The `langchain` extra asks for `langchain-core >= 1.9.4` and installs from
+  Python 3.11, which that release needs. On 3.10 it now installs nothing.
+- The documentation builds on Python 3.13, with Sphinx 9.2 and myst-parser 5.
+
+### Removed
+
+- The `llamaindex` extra. `as_llamaindex_tools()` is unchanged and works with
+  a LlamaIndex you install yourself (`pip install llama-index-core`).
+
+### Fixed
+
+- The README and the documentation gave `uvx camt-exceptions`, a program that
+  the package does not have, so uvx ended with an error. They now give `uvx
+  --from camt-exceptions camt-exceptions-mcp`. A test holds every command in
+  the texts against the installed programs.
+
+### Security
+
+- No extra pulls orjson any more. Every release from 3.10.6 up to 3.13.0, the
+  newest, is advised with no fix (GHSA-x24x-6cph-g679, critical;
+  GHSA-8w9h-qcf8-jg86 and GHSA-gxwc-9pfr-x84p, high; GHSA-xx49-6mph-j9xm).
+  It came with `langchain-core` by way of langsmith, which uses the fork
+  meteorjson since 0.16.11.
+- No extra pulls Pillow any more. Every release up to 13.0.0, the newest, is
+  advised with no fix (GHSA-rr9w-vmjp-9cg9), and `llama-index-core` requires
+  it. This package never used Pillow itself.
+- `docutils >= 0.23.1` in the documentation toolchain
+  (GHSA-v94f-35v7-v735, GHSA-c3cf-rq9c-2hg9).
+
 ## [0.0.23] - 2026-12-31
 
 ### Added
