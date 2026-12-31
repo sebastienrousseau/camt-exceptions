@@ -66,8 +66,8 @@ result as throughput.
 ## Install
 
 ```sh
-pip install camt-exceptions        # Python 3.10+
-uvx camt-exceptions                # or run the MCP server without installing
+pip install camt-exceptions                      # Python 3.10+
+uvx --from camt-exceptions camt-exceptions-mcp   # or run it without installing
 ```
 
 ## Transports
